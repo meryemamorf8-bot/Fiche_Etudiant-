@@ -29,6 +29,9 @@ function StudentCard({ etudiant, onModifier, onSupprimer }) {
         </button>
         <button onClick={() => onModifier(etudiant.id)}>Modifier</button>
         <button onClick={() => onSupprimer(etudiant.id)}>Supprimer</button>
+        import { Link } from "react-router-dom";   // tout en haut
+
+<Link to={`/etudiants/${etudiant.id}`}>Voir détails</Link>   // dans le JSX de la carte
       </div>
     </div>
   );
