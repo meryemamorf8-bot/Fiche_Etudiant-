@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import "./StudentCard.css";
 
 function StudentCard({ etudiant, onModifier, onSupprimer }) {
@@ -19,7 +20,7 @@ function StudentCard({ etudiant, onModifier, onSupprimer }) {
       )}
 
       <p><strong>Filière :</strong> {etudiant.filiere}</p>
-      <p><strong>Année d'étude :</strong> {etudiant.anneeEtude}</p>
+      <p><strong>Année d'étude :</strong> {etudiant.anneeEtude ?? etudiant.annee}</p>
       <p><strong>Groupe :</strong> {etudiant.groupe}</p>
       <p><strong>Ville :</strong> {etudiant.ville || "Non renseignée"}</p>
 
@@ -27,11 +28,9 @@ function StudentCard({ etudiant, onModifier, onSupprimer }) {
         <button onClick={() => setVisible(!visible)}>
           {visible ? "Masquer" : "Afficher"} les coordonnées
         </button>
-        <button onClick={() => onModifier(etudiant.id)}>Modifier</button>
+        <button onClick={() => onModifier(etudiant)}>Modifier</button>
         <button onClick={() => onSupprimer(etudiant.id)}>Supprimer</button>
-        import { Link } from "react-router-dom";   // tout en haut
-
-<Link to={`/etudiants/${etudiant.id}`}>Voir détails</Link>   // dans le JSX de la carte
+        <Link to={`/etudiants/${etudiant.id}`}>Voir détails</Link>
       </div>
     </div>
   );

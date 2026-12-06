@@ -5,9 +5,17 @@ import "./DetailEtudiant.css";
 
 function DetailEtudiant() {
   const { id } = useParams();
-  const { etudiants } = useContext(StudentContext);
+  const { etudiants, loading, error } = useContext(StudentContext);
 
-  const etudiant = etudiants.find((e) => e.id === Number(id));
+  if (loading) {
+    return <p>Chargement...</p>;
+  }
+
+  if (error && etudiants.length === 0) {
+    return <p>Erreur : {error}</p>;
+  }
+
+  const etudiant = etudiants.find((e) => String(e.id) === id);
 
   if (!etudiant) {
     return (
@@ -35,7 +43,7 @@ function DetailEtudiant() {
       <p><strong>Email :</strong> {etudiant.email}</p>
       <p><strong>Téléphone :</strong> {etudiant.telephone}</p>
       <p><strong>Filière :</strong> {etudiant.filiere}</p>
-      <p><strong>Année :</strong> {etudiant.anneeEtude}</p>
+      <p><strong>Année :</strong> {etudiant.anneeEtude ?? etudiant.annee}</p>
       <p><strong>Groupe :</strong> {etudiant.groupe}</p>
       <p><strong>Ville :</strong> {etudiant.ville || "Non renseignée"}</p>
     </section>
